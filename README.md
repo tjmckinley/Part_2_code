@@ -83,7 +83,7 @@ The raw data consist of:
 There is also:
 
 * a lookup table to map 2019 LTLAs in England to regions: `data/Local_Authority_District_to_Region_(April_2019)_Lookup_in_England.csv`, downloaded from [https://geoportal.statistics.gov.uk/datasets/ons::local-authority-district-to-region-april-2019-lookup-in-england/explore](https://geoportal.statistics.gov.uk/datasets/ons::local-authority-district-to-region-april-2019-lookup-in-england/explore) [link defunct];
-* a shapefile matching the 2019 LTLAs: `data/Local_Authority_Districts_(December_2019)_Boundaries_UK_BUC.zip`, downloaded from [https://geoportal.statistics.gov.uk/datasets/local-authority-districts-december-2019-boundaries-uk-buc/explore](https://geoportal.statistics.gov.uk/datasets/local-authority-districts-december-2019-boundaries-uk-buc/explore).
+* a shapefile matching the 2019 LTLAs: `data/Local_Authority_Districts_(December_2019)_Boundaries_UK_BUC.zip`, downloaded from [https://geoportal.statistics.gov.uk/datasets/local-authority-districts-december-2019-boundaries-uk-buc/explore](https://geoportal.statistics.gov.uk/datasets/local-authority-districts-december-2019-boundaries-uk-buc/explore) [link defunct].
 
 The movement data are converted from the 2011 census data available in the [MetaWards](https://metawards.org/)
 package (see also [Woods *et al.* (2022)](https://joss.theoj.org/papers/10.21105/joss.03914)). 
