@@ -18,7 +18,7 @@ sections.
 
 * `data/`: folder containing raw data files and scripts for processing the data into
   usable form for the model code.
-* `historymatching/`: folder containing prototype history matching code.
+* `likelihoodcalibration/`: folder containing prototype likelihood calibration code.
 * `inputs/`: folder containing additional data and scripts necessary for running the 
   models.
 * `JASMINcode/`: folder of code required to setup and run ensembles on the JASMIN HPC.
@@ -52,10 +52,10 @@ for details on each of these steps.
    and so the `JASMINcode/` folder provides all the necessary code for setting up
    and running the ensemble. This uses `wavexRuns.R` and other associated files
    to run the model for each design point. The raw model outputs are then checked and
-   collated into the correct format for history matching using other files in the
+   collated into the correct format for likelihood calibration using other files in the
    `JASMINcode` folder, along with some summary plots of the ensemble trajectories.
-5. Perform history matching. Some example code for wave 1 and then subsequent waves is
-   provided in the `historymatching/` folder
+5. Perform likelihood calibration. Some example code for wave 1 and then subsequent waves is
+   provided in the `likelihoodcalibration/` folder
 6. Check the new design and set up the files in the correct format for the next wave
    using `checkWavexDesign.R`.
 7. Return to step 4 and repeat until sufficient waves have been run.
@@ -327,7 +327,7 @@ additional files:
 
 **Important**: if you want to fit to a shorter time period than that used for the simulation,
 you can amend the `tstop` parameter in the wave 1 `fixedInputs.txt` file, and/or generate
-a new set of wave 1 design points for use in the subsequent history matching.
+a new set of wave 1 design points for use in the subsequent likelihood calibration.
 
 ### Full simulation study
 
@@ -380,16 +380,16 @@ and `X` is the hash number. These folders are saved inside the corresponding `WA
 
 The code in the `JASMINcode/` folder provides wrapper functions to setup the necessary files to run
 the entire ensemble on JASMIN. This workflow is documented in a separate [README.md](JASMINcode/README.md).
-This also provides code to return the estimated log-likelihoods to be used in the subsequent history
-matching steps, as well as to produce summary plots of the ensemble trajectories. Note that occasionally
+This also provides code to return the estimated log-likelihoods to be used in the subsequent likelihood
+calibration steps, as well as to produce summary plots of the ensemble trajectories. Note that occasionally
 runs fail, and so we also provide code to check for runs that have not completed and re-run
 or remove them accordingly (since the ensembles take a long time to run, it is often preferable to
 remove failed runs rather than rerun them). This checking code then produces an updated input file that
 matches the log-likelihood estimates with the failed points removed.
 
-## History matching
+## Likelihood calibration
 
-The `historymatching/` folder contains protoype code for building and validating emulators, and for
+The `likelihoodcalibration/` folder contains protoype code for building and validating emulators, and for
 generating new designs. 
 
 **Note**: these files will have to be copied and amended for different waves, and the wave 1 code works
@@ -397,18 +397,18 @@ slightly differently to the subsequent waves.
 
 ### Wave 1
 
-For the Wave 1 emulators, copy the `historymatching/emulateDGP_wave1.R` and `historymatching/emulator_fns.R`
+For the Wave 1 emulators, copy the `likelihoodcalibration/emulateDGP_wave1.R` and `likelihoodcalibration/emulator_fns.R`
 files into the folder containing the `inputs.rds` and `ll.rds` files containing the design and 
 log-likelihood estimates for the ensemble respectively. Then navigate to the ensemble folder for the 
 next steps e.g. in a terminal
 
 ```
-cp historymatching/emulateDGP_wave1.R wave1Feb
-cp historymatching/emulator_fns.R wave1Feb
+cp likelihoodcalibration/emulateDGP_wave1.R wave1Feb
+cp likelihoodcalibration/emulator_fns.R wave1Feb
 cd wave1Feb
 ```
 
-(Note that you only need these two files to run the history matching, so if you are running ensembles
+(Note that you only need these two files to run the likelihood calibration, so if you are running ensembles
 on an external cluster, you only need to copy those files across. Please note also that the code matches
 entries in `inputs.rds` to entries in `ll.rds` by order (so both files must have the same number of entries
 and be in the same order). (The run code in the `JASMINcode/` folder does this automatically.)
@@ -445,7 +445,7 @@ improve the validation, as long as the median value was roughly correct.
 
 The code then stores any "doubt points" on L175--208 (as described in the paper), and then builds 
 a custom emulator object on L211--238. The `hmer` package allows us to build custom emulators, using
-a function called `Proto_emulator()`, but since the whole history matching approach is different to the 
+a function called `Proto_emulator()`, but since the whole likelihood calibration approach is different to the 
 standard approach, we wrap all of the custom implausibility measures, target log-likelihoods, and
 necessary files for sampling from the non-hypercube input spaces into this object. The `emulator_fns.R`
 file contains custom functions to do all of these steps, which are used in the construction of the
@@ -476,14 +476,14 @@ into this folder before running the new wave).
 
 ### Wave 2 onwards
 
-For the Wave 2+ emulators, copy the `historymatching/emulateDGP_wavex.R` and 
-`historymatching/emulator_fns.R` files into the folder containing the `inputs.rds` and `ll.rds` files
+For the Wave 2+ emulators, copy the `likelihoodcalibration/emulateDGP_wavex.R` and 
+`likelihoodcalibration/emulator_fns.R` files into the folder containing the `inputs.rds` and `ll.rds` files
 containing the design and log-likelihood estimates for the ensemble respectively. Then navigate to the
 ensemble folder for the next steps e.g. in a terminal
 
 ```
-cp historymatching/emulateDGP_wavex.R wave2Feb
-cp historymatching/emulator_fns.R wave2Feb
+cp likelihoodcalibration/emulateDGP_wavex.R wave2Feb
+cp likelihoodcalibration/emulator_fns.R wave2Feb
 cd wave2Feb
 ```
 

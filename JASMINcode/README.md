@@ -3,7 +3,7 @@ runs on JASMIN.
 
 ## Check design
 
-To check a design that has been generated from a previous wave of history matching, and then 
+To check a design that has been generated from a previous wave of likelihood calibration, and then 
 to convert this to the correct format for the model, make sure the `.csv` file
 is stored in a file e.g. `waveX/FILENAME.csv`, where `X` is the current wave
 and `FILENAME` is the name of the file (e.g. `wave2Feb/inputsWave2.csv`). You need
@@ -111,10 +111,10 @@ Once you have re-run, or removed failed runs, then you can run the `concatenateR
 again to produce the aggregated `ll.rds` file. This also produces a file called `times.rds`
 that contains the runtimes for each design point.
 
-**Note:** at this point the `inputs.rds` and `ll.rds` files can be used to perform history matching.
+**Note:** at this point the `inputs.rds` and `ll.rds` files can be used to perform likelihood calibration.
 The rest of the code below is for producing summary trajectory plots across the ensemble.
 
-## Forecasts (optional, and can be run after history matching has been completed)
+## Forecasts (optional, and can be run after likelihood calibration has been completed)
 
 To run a forecast use e.g.
 
